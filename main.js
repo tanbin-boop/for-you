@@ -787,7 +787,7 @@ function scatterAt(x, y, pen, dtHit) {
 }
 stage.addEventListener('pointerdown', (e) => {
   if (!started || e.target.closest('button')) return;
-  if (T < 36.5) return;
+  if (T < 38.5) return;
   ptr.down = true;
   const p = toStage(e);
   ptr.x = ptr.px = p.x; ptr.y = ptr.py = p.y; ptr.t = performance.now();
@@ -861,7 +861,7 @@ function updateDOM() {
     const inn = ss(4.45, 5.25, t), out = ss(6.65, 7.5, t);
     setTitle(titleEls.so, inn * (1 - out), (1 - ss(4.45, 5.8, t)) * 26 - out * 16, (1 - inn) * 9 + out * 8);
   }
-  const fo = started ? ss(36.9, 37.9, t) : 0;
+  const fo = started ? ss(38.9, 39.9, t) : 0;
   finaleEl.style.opacity = fo.toFixed(3);
   finaleEl.style.pointerEvents = fo > 0.5 ? 'auto' : 'none';
   const mo = started ? ss(0.9, 1.7, t) * 0.9 : 0;
@@ -877,7 +877,7 @@ function draw() {
   const tl = meta.timeline;
   // warm ambience so the stage is never a dead black rectangle; darkened during the lily
   const lilyDim = 1 - 0.55 * ss(5.8, 7.0, T) * (1 - ss(14.5, 16.5, T));
-  const bg = (0.40 + 0.60 * ss(6.0, 8.6, T) * (1 - 0.58 * ss(14.8, 17.4, T)) + 0.12 * ss(35.5, 37.5, T)) * lilyDim;
+  const bg = (0.40 + 0.60 * ss(6.0, 8.6, T) * (1 - 0.58 * ss(14.8, 17.4, T)) + 0.12 * ss(37.5, 39.5, T)) * lilyDim;
   gl.useProgram(bgProg);
   gl.bindBuffer(gl.ARRAY_BUFFER, quadVBO);
   gl.enableVertexAttribArray(0);
@@ -1012,7 +1012,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('keydown', (e) => {
   if (e.key === ' ' || e.key === 'Enter') {
     if (!started) begin();
-    else if (T > 36) replay();
+    else if (T > 38) replay();
   } else if (e.key === 'm') muteEl.click();
 });
 
